@@ -1,0 +1,154 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "shajy",
+      "password": "123456",
+      "name": "Shajy Lancy",
+      "bio": "Loves coding and coffee ☕",
+      "pic": "<svg height=\"60px\" width=\"60px\" viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\"><circle fill=\"#FFC61B\" cx=\"256\" cy=\"256\" r=\"256\"/><path fill=\"#EAA22F\" d=\"M92.731,287.263l221.306,218.128c94.779-21.969,169.384-96.573,191.354-191.354L447.354,256l-123.752,73.319L92.731,287.263z\"/><path fill=\"#FFFFFF\" d=\"M256,160.328c-78.248,0-147.718,37.579-191.354,95.672c43.636,58.092,113.105,95.672,191.354,95.672S403.718,314.092,447.354,256C403.718,197.908,334.248,160.328,256,160.328z\"/></svg>",
+      "stories": []
+    },
+    {
+      "id": "2",
+      "username": "jaded.ele",
+      "name": "Jade Ele",
+      "profilePic": "/common/d-2.jpeg",
+      "bio": "Hello from Jade!",
+      "stories": [
+        {
+          "id": 1,
+          "image": "/stories/test-video-2.mp4",
+          "createdAt": "2025-11-14T10:00:00Z",
+          "expiresAt": "2025-11-15T10:00:00Z"
+        },
+        {
+          "id": 2,
+          "image": "/stories/cat-story.jpg",
+          "createdAt": "2025-11-14T08:00:00Z",
+          "expiresAt": "2025-11-15T08:00:00Z"
+        },
+        {
+          "id": 3,
+          "image": "/stories/dog-story.jpg",
+          "createdAt": "2025-11-14T09:00:00Z",
+          "expiresAt": "2025-11-15T09:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "username": "pia.in.a.pod",
+      "name": "Pia",
+      "profilePic": "/common/d-3.jpeg",
+      "bio": "Coffee first ☕",
+      "stories": [
+        {
+          "id": 1,
+          "image": "/postImg/dummy-2.jpg",
+          "createdAt": "2025-11-14T08:00:00Z",
+          "expiresAt": "2025-11-15T08:00:00Z"
+        },
+        {
+          "id": 2,
+          "image": "/postImg/dummy.jpg",
+          "createdAt": "2025-11-14T09:00:00Z",
+          "expiresAt": "2025-11-15T09:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "username": "lil_wyatt838",
+      "name": "Wyatt",
+      "profilePic": "/common/d-5.jpeg",
+      "bio": "Just chillin’ ❄️",
+      "stories": [
+        {
+          "id": 1,
+          "image": "/stories/duck.jpg",
+          "createdAt": "2025-11-14T08:00:00Z",
+          "expiresAt": "2025-11-15T08:00:00Z"
+        },
+        {
+          "id": 2,
+          "image": "/stories/pigeon.jpg",
+          "createdAt": "2025-11-14T09:00:00Z",
+          "expiresAt": "2025-11-15T09:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "username": "fredy",
+      "name": "Fredy",
+      "profilePic": "/common/d-4.jpeg",
+      "bio": "Coder mode 💻",
+      "stories": [
+        {
+          "id": 1,
+          "image": "/stories/baby.jpg",
+          "createdAt": "2025-11-14T08:00:00Z",
+          "expiresAt": "2025-11-15T08:00:00Z"
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "userId": 1,
+      "userName": "jaded.ele",
+      "images": [
+        "/stories/test-video-1.mp4",
+        "/postImg/dummy-2.jpg",
+        "/stories/test-video-2.mp4"
+      ],
+      "caption": "First post!",
+      "profilePic": "/common/d-2.jpeg",
+     "likes": 3,
+      "comments": [
+        {
+          "id": "1",
+          "userId": "1",
+          "userName": "shajy",
+          "userProfilePic": "/common/login-user.jpeg",
+          "text": "Nice shot!",
+          "createdAt": "2025-11-12T08:05:00Z"
+        },
+        {
+          "id": "2",
+          "userId": "3",
+          "userName": "pia.in.a.pod",
+          "userProfilePic": "/common/d-3.jpeg",
+          "text": "Love this! 😍",
+          "createdAt": "2025-11-12T08:10:00Z"
+        }
+      ],
+      "createdAt": "2025-11-12T08:00:00Z"
+    },
+    {
+      "id": "2",
+      "userId": 2,
+      "userName": "lil_wyatt838",
+      "profilePic": "/common/d-3.jpeg",
+      "images": [
+        "/postImg/dummy-2.jpg",
+        "/postImg/dummy.jpg"
+      ],
+      "caption": "Cool !",
+      "likes": 6,
+      "comments": [
+        {
+          "id": "3",
+          "userId": "3",
+          "userName": "pod-itly",
+          "userProfilePic": "/common/d-4.jpeg",
+          "text": "So neat! 😍",
+          "createdAt": "2025-11-12T08:10:00Z"
+        }
+      ],
+      "createdAt": "2025-11-12T08:00:00Z"
+    }
+  ]
+}

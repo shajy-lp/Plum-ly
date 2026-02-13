@@ -1,0 +1,12 @@
+<p>post-item works!</p>
+<div class="post">
+  <img [src]="post.imageUrl" alt="Post image" class="post-image" />
+  <div class="meta">
+    <p>{{ post.caption }}</p>
+    <button (click)="onLike()">
+      {{ post.likedByMe ? '❤️' : '🤍' }} {{ post.likesCount }}
+    </button>
+    <p>{{ post.commentsCount || 0 }} comments</p>
+    <small>{{ post.createdAt | date:'short' }}</small>
+  </div>
+</div>

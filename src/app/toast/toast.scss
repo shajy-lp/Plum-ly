@@ -1,0 +1,22 @@
+.toast {
+  position: fixed;
+  bottom: 20px;      /* ⬅️ Change from top to bottom */
+  left: 50%;
+  width: 225px;
+  text-align: center;
+  transform: translateX(-50%);
+  background: #6d0077;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 9999;
+  animation: fadeInOut 3s ease forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -10px); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -10px); }
+}

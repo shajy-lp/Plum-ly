@@ -1,0 +1,13 @@
+<div class="actions">
+  <button (click)="onToggleNew()">New Post</button>
+</div>
+
+<app-new-post *ngIf="newPostOpen()"></app-new-post>
+
+<div *ngIf="loading() && posts().length === 0">Loading feed …</div>
+
+<div *ngFor="let post of posts()" class="post-wrapper">
+  <app-post-item [post]="post" (like)="onLike(post.id)"></app-post-item>
+</div>
+
+<button (click)="onLoadMore()">Load more</button>

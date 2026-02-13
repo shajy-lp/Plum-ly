@@ -1,0 +1,9 @@
+<div class="register-container">
+  <h2>Register</h2>
+  <input placeholder="Username" [(ngModel)]="user.username" />
+  <input placeholder="Password" type="password" [(ngModel)]="user.password" />
+  <input placeholder="Name" [(ngModel)]="user.name" />
+  <input placeholder="Bio" [(ngModel)]="user.bio" />
+  <button (click)="register()">Sign Up</button>
+  <a routerLink="/auth">Back to login</a>
+</div>

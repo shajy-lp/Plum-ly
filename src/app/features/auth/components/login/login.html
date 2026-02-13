@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="heading">Plum-ly</div>
+  <div class="lg-cont">
+    <form class="form">
+      <input placeholder="E-mail" id="email" name="email" type="email" class="input" required [(ngModel)]="username" />
+      <input placeholder="Password" id="password" name="password" type="password" class="input" required
+        [(ngModel)]="password" (focus)="onPasswordFocus()" (blur)="onPasswordBlur()" />
+      <span class="forgot-password"><a href="#">Forgot Password ?</a></span>
+      <input value="Sign In" (click)="login()" type="submit" class="login-button" />
+    </form>
+  </div>
+
+  <div class="social-account-container">
+    <!-- Mascot SVG (Plum with Hands). Template refs for ViewChild access -->
+    <div #mascot class="mascot">
+      @if(!isCovered){
+      <img src="/common/plum-eyes.svg" alt="Plum Mascot" width="300" height="300">
+      }
+      @if(isCovered){
+      <!-- IMAGE 2 (when password is clicked) -->
+      <img src="/common/plum-eyes-closed.svg" alt="Plum Mascot" width="300" height="300">
+      }
+    </div>
+  </div>
+</div>

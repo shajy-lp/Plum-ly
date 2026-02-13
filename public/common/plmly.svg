@@ -1,0 +1,103 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="320" height="220" role="img"
+      aria-labelledby="title desc">
+      <title id="title">Plum-ly logo — employees celebrating</title>
+      <desc id="desc">Plum-ly wordmark in brown, simplified group of employees celebrating with dark green clothing
+        accents on a mango background.</desc>
+      <defs>
+        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feOffset dx="0" dy="8" in="SourceAlpha" result="off" />
+          <feGaussianBlur in="off" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0
+                                                        0 0 0 0 0
+                                                        0 0 0 0 0
+                                                        0 0 0 0.25" result="shadow" />
+          <feBlend in="SourceGraphic" in2="shadow" mode="normal" />
+        </filter>
+        <path id="confetti" d="M0 0c1.5 0 2.8 1.2 2.8 2.8S1.5 5.6 0 5.6 -2.8 4.4 -2.8 2.8  -1.5 0 0 0z" />
+      </defs>
+      <style>
+        :root {
+          --mango: #FFCB37;
+          --dark-green: #154734;
+          --brown: #4B2E20;
+          --white: #FFFFFF;
+        }
+
+        .bg {
+          fill: var(--mango);
+        }
+
+        .people {
+          fill: var(--brown);
+        }
+
+        .accent {
+          fill: var(--dark-green);
+        }
+
+        .word {
+          fill: var(--brown);
+          font-family: Georgia, "Times New Roman", serif;
+          font-weight: 600;
+        }
+
+        .small {
+          opacity: 0.9;
+        }
+      </style>
+
+      <!-- background -->
+      <rect class="bg" x="0" y="0" width="1200" height="900" rx="24" />
+
+      <!-- party group (center) -->
+      <g transform="translate(140,120)" filter="url(#shadow)">
+        <!-- stylized bodies -->
+        <!-- leftmost person (accent green shirt) -->
+        <g transform="translate(80,220)">
+          <circle class="people" cx="0" cy="-120" r="36" />
+          <rect x="-48" y="-92" width="96" height="80" rx="14" class="accent" />
+          <path class="people" d="M-40 -12 q40 28 80 0 v-18 q-40 24 -80 0z" />
+          <!-- arm raised -->
+          <path class="people" d="M46 -64 q36 -36 72 -12 q6 4 0 12 q-26 -14 -72 10z" />
+        </g>
+
+        <!-- second person (brown suit) -->
+        <g transform="translate(260,240)">
+          <circle class="people" cx="0" cy="-120" r="36" />
+          <path class="people" d="M-54 -92 h108 v70 q0 12 -12 12 h-84 q-12 0 -12 -12z" />
+          <rect x="-8" y="-36" width="16" height="44" rx="3" class="accent" />
+        </g>
+
+        <!-- third person (accent green t-shirt) -->
+        <g transform="translate(420,245)">
+          <circle class="people" cx="0" cy="-120" r="34" />
+          <path class="accent" d="M-56 -92 h112 q6 0 6 8 v48 q0 10 -10 10 h-92 q-10 0 -10 -10 v-48 q0-8 6-8z" />
+          <!-- small fist -->
+          <circle class="people" cx="56" cy="-56" r="12" />
+        </g>
+
+        <!-- rightmost person (brown) -->
+        <g transform="translate(600,220)">
+          <circle class="people" cx="0" cy="-120" r="36" />
+          <path class="people" d="M-48 -92 h96 v66 q0 14 -14 14 h-68 q-14 0 -14 -14z" />
+          <!-- raised arm -->
+          <path class="people" d="M52 -64 q32 -36 64 -6 q6 6 0 14 q-24 -20 -64 -8z" />
+        </g>
+
+        <!-- confetti (scattered) -->
+        <g transform="translate(130,-40) scale(8)" class="small">
+          <use href="#confetti" x="0" y="0" class="people" transform="rotate(12)" />
+          <use href="#confetti" x="30" y="10" class="accent" transform="rotate(-25) scale(0.8)" />
+          <use href="#confetti" x="70" y="-6" class="people" transform="rotate(40) scale(0.9)" />
+          <use href="#confetti" x="110" y="24" class="accent" transform="rotate(-8) scale(0.7)" />
+          <use href="#confetti" x="160" y="-14" class="people" transform="rotate(6) scale(0.6)" />
+        </g>
+      </g>
+
+      <!-- wordmark centered at bottom -->
+      <g transform="translate(600,700)">
+        <text x="0" y="0" text-anchor="middle" font-size="160" class="word">Plum-ly</text>
+        <!-- optional tagline line (comment out if not needed) -->
+        <!-- <text x="0" y="72" text-anchor="middle" font-size="36" class="word small">people first — culture second</text> -->
+      </g>
+    </svg>

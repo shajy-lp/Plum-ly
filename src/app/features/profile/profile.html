@@ -1,0 +1,174 @@
+<div class="container">
+  <div class="head">
+    <span class="heading">Plum-ly </span>
+    <div (click)="logout()" style="cursor: pointer;">
+      <img class="logout" src="/common/logout.svg" alt="">
+    </div>
+  </div>
+  <div class="stories">
+    <div class="story">
+      <div class="story-ring your-story" (click)="openYourStory()"
+        [ngClass]="{ 'ring-active': hasUnviewedStories(), 'ring-viewed': !hasUnviewedStories() }">
+        <div class="story-img">
+          <img style="width: 63px;height: 58px;" src="/common/login-user.jpeg" />
+        </div>
+        <div (click)="addYourStory(); $event.stopPropagation()" class="story-add-btn">+</div>
+
+      </div>
+      <div class="story-username">Your story</div>
+    </div>
+    @for (user of otherUsers; track user.id ; let i = $index) {
+    @if(user.stories?.length > 0) {
+    <div class="story" (click)="openStory(user, i)" style="cursor: pointer;">
+      <div class="story-ring" [ngClass]="{ 'ring-active': !allViewed(user), 'ring-viewed': allViewed(user) }">
+        <div class="story-img">
+          <img style="width: 63px;height: 58px;" [src]="user.profilePic" />
+        </div>
+      </div>
+      <div class="story-username">{{ user.username }}</div>
+    </div>
+    }
+    }
+  </div>
+  @for (post of posts; track post.id) {
+  <div class="post">
+    <div class="post-header">
+      <div class="post-user">
+        <img class="post-avatar" [src]="post.profilePic" />
+        <div style="color: white;" class="post-username">{{post.userName}}</div>
+      </div>
+    </div>
+
+    <div class="post-image-slider" (click)="handleDoubleTap(post)">
+      <div class="tap-zone-left" (click)="prevImage(post)"></div>
+      <div class="tap-zone-right" (click)="nextImage(post)"></div>
+      <div class="slider-container" [style.transform]="'translateX(-' + post.currentIndex + '00%)'">
+        @for (media of post.images; track $index) {
+        <div class="slide">
+          @if (isVideo(media)) {
+          <video [src]="media" class="post-video" autoplay loop muted playsinline preload="lazy">
+          </video>
+          } @else {
+          <img [src]="media" loading="lazy" />
+          }
+        </div>
+        }
+      </div>
+      <div class="dots" *ngIf="post.images.length > 1">
+        <span *ngFor="let img of post.images; let i = index" [class.active]="i === post.currentIndex"
+          (click)="goToImage(post, i)">
+        </span>
+      </div>
+    </div>
+
+    <div class="post-actions">
+      <div class="post-actions-left">
+        <button class="action-btn" (click)="toggleLike(post)">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+
+            <path class="heart-icon" [class.liked]="isLiked(post)"
+              [attr.d]="isLiked(post) 
+      ? 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+      : 'M16.5 3c-1.74 0-3.41 0.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z'">
+            </path>
+          </svg>
+        </button>
+        <button class="action-btn" (click)="toggleComments(post)">
+          <svg width="22" height="22" viewBox="0 0 24 24">
+            <path class="comment-icon" d="M20.656 17.008a9.993 9.993 0 10-3.59 3.615L22 22z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="post-stats">
+      <div class="likes-count">{{ post.likes }} likes</div>
+      <div class="view-comments" *ngIf="post.comments?.length > 0" (click)="toggleComments(post)">
+        View all {{post.comments.length}} {{post.comments.length === 1 ? 'comment' : 'comments'}}
+      </div>
+    </div>
+
+    <div class="post-caption">
+      <span class="caption-username">{{post.userName}}</span>
+      {{post.caption}} 💕
+    </div>
+
+    <!-- Comments Section -->
+    <div class="comments-section" *ngIf="post.showComments">
+      <div class="comments-list">
+        @for (comment of post.comments; track comment.id) {
+        <div class="comment">
+          <div class="comment-avatar">
+            @if(comment.userProfilePic){
+            <img [src]="comment.userProfilePic" alt="User avatar" />
+            }
+
+          </div>
+          <div class="comment-content">
+            <div class="comment-text">
+              <span class="comment-username">{{comment.userName}}</span>
+              {{comment.text}}
+            </div>
+            <div class="comment-actions">
+              <span class="comment-time">{{formatTime(comment.createdAt)}}</span>
+              <button class="comment-action-btn" *ngIf="comment.userId === currentUser.id"
+                (click)="deleteComment(post, comment)">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+
+      <div class="add-comment">
+        <div class="comment-input-container">
+          <input type="text" class="comment-input" placeholder="Add a comment..." [(ngModel)]="post.newCommentText"
+            (keyup.enter)="addComment(post)" #commentInput />
+          <button class="post-comment-btn" [class.active]="post.newCommentText?.trim()" (click)="addComment(post)"
+            [disabled]="!post.newCommentText?.trim()">
+            Post
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+  @if(activeStory){
+  <div class="story-viewer">
+    <div class="story-top">
+      @if(activeUserIndex === -1) {
+      <div [innerHTML]="userSvg"></div>
+      <span class="story-top-username">
+        {{this.users[0].name}}
+      </span>
+      } @else {
+      <img class="story-top-pic" [src]="otherUsers[activeUserIndex]?.profilePic" />
+      <span class="story-top-username">
+        {{ otherUsers[activeUserIndex]?.username }}
+      </span>
+      }
+      <div class="story-progress-bars">
+        <div class="progress-segment" *ngFor="let s of activeUserStories; let i = index">
+          <div class="progress-fill"
+            [style.width.%]="i === activeStoryIndex ? timerProgress : (i < activeStoryIndex ? 100 : 0)">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="story-content">
+      @if (isVideo(activeStory.image)) {
+      <video class="story-full" [src]="activeStory.image" autoplay muted playsinline
+        (loadedmetadata)="setVideoDuration($event)" (ended)="nextStory()">
+      </video>
+      } @else {
+      <img class="story-full" [src]="activeStory.image" />
+      }
+    </div>
+    <div class="story-left-nav" (click)="prevStory()"></div>
+    <div class="story-right-nav" (click)="nextStory()"></div>
+    <button class="story-close-btn" (click)="closeStory()">✕</button>
+  </div>
+  }
+  <input type="file" id="storyUploader" accept="image/*" style="display:none" (change)="uploadStory($event)" />
+</div>
